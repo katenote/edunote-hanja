@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>edunote · 초등 한자 (제작자 kate)</title>
-<meta name="description" content="초등 1~6학년을 위한 한지 감성 한자 학습 노트 · 8·7·6·5급 500자, 교과서 한자어, 사자성어 127개, 스티커 북">
+<meta name="description" content="초등 한자 노트 · 교과서 한자어부터 사자성어·속담까지, 문해력과 배경지식을 쑥쑥 키우는 한지 감성 학습 노트">
 <meta name="theme-color" content="#f2e9d8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="edunote">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="edunote · 초등 한자 (제작자 kate)">
-<meta property="og:description" content="초등 1~6학년을 위한 한지 감성 한자 학습 노트 · 8·7·6·5급 500자, 교과서 한자어, 사자성어 127개, 스티커 북">
+<meta property="og:description" content="초등 한자 노트 · 교과서 한자어부터 사자성어·속담까지, 문해력과 배경지식을 쑥쑥 키우는 한지 감성 학습 노트">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -509,7 +509,7 @@ svg{display:block}
     <button class="tab" data-tab="hanja">한자어</button>
     <button class="tab" data-tab="sayings">사자성어·속담</button>
     <button class="tab" data-tab="quiz">퀴즈</button>
-    <button class="tab" data-tab="review">복습함</button>
+    <button class="tab" data-tab="review">복습노트</button>
     <button class="tab" data-tab="stickers">스티커 북</button>
   </div>
 </nav>
@@ -906,9 +906,9 @@ function goalCardHTML(compact){
   const s = snapshot();
   const stN = stampOf(dstr);
   return '' +
-  '<section class="card card-soft" aria-label="오늘의 한자 목표">' +
+  '<section class="card card-soft" aria-label="오늘의 문해력 도전">' +
     '<div class="goal-top">' +
-      '<div class="goal-title">오늘의 한자 목표 · 나의 스티커 판</div>' +
+      '<div class="goal-title">오늘의 문해력 도전 · 나의 스티커 판</div>' +
       '<span class="date-chip">'+esc(fmt(today))+' '+WD[today.getDay()]+'요일</span>' +
     '</div>' +
     '<div class="goal-main">' +
@@ -928,7 +928,7 @@ function goalCardHTML(compact){
         '<button data-act="setGoal" data-v="10" class="'+(mode===10?"on":"")+'" aria-pressed="'+(mode===10)+'">10자 · 스티커 2장</button>' +
       '</div>' +
     '</div>' +
-    '<p class="hint">목표를 채우면 오늘의 스티커가 스티커 북에 톡 찍혀요.</p>' +
+    '<p class="hint">목표를 채우면 오늘의 스티커가 톡! 배경지식이 차곡차곡 쌓여요.</p>' +
   '</section>';
 }
 function renderHome(){
@@ -949,12 +949,12 @@ function renderHome(){
   '<div class="stack">' +
     '<section class="hero">' +
       '<div class="hero-inner">' +
-        '<span class="pill-label">초등 1~6학년 · 8·7·6·5급 500자</span>' +
-        '<h2>한 글자씩,<br><span class="hl">세상이 넓어져요.</span></h2>' +
-        '<p>한자를 알면 단어가 보이고, 단어를 알면 문장이 쉬워져요. 익숙한 말부터 교과서 한자어, 사자성어와 속담까지 탐험해 보세요.</p>' +
+        '<span class="pill-label">초등 한자 노트</span>' +
+        '<h2>한 글자씩,<br><span class="hl">문해력·배경지식 쑥쑥!</span></h2>' +
+        '<p>교과서 속 핵심 어휘부터 사자성어·속담까지 자연스럽게 익혀요. 오늘 익힌 한자가 국어·사회·과학을 읽는 든든한 배경지식이 돼요.</p>' +
         '<div class="hero-cta">' +
-          '<button class="btn btn-primary" data-act="startQuiz" data-mode="mixed">오늘의 10문제</button>' +
-          '<button class="btn btn-ghost" data-act="tab" data-tab="hanja">한자어 둘러보기</button>' +
+          '<button class="btn btn-primary" data-act="startQuiz" data-mode="mixed">문해력 퀴즈 풀기</button>' +
+          '<button class="btn btn-ghost" data-act="tab" data-tab="hanja">교과 한자어 보기</button>' +
         '</div>' +
       '</div>' +
       '<div class="hero-deco" aria-hidden="true"><span>東</span><span>六</span><span>三</span><span>生</span></div>' +
@@ -1619,7 +1619,7 @@ function renderQuizModes(){
         '</button>' +
       '</div>' +
     '</section>' +
-    '<p class="hint" style="padding:0 4px">문제는 10개씩 나와요. 틀린 문제는 자동으로 복습함에 저장되고, 맞힌 단어의 한자는 배운 한자로 기록돼요.</p>' +
+    '<p class="hint" style="padding:0 4px">문제는 10개씩 나와요. 틀린 문제는 자동으로 복습노트에 저장되고, 맞힌 단어의 한자는 배운 한자로 기록돼요.</p>' +
   '</div>';
 }
 function renderQuizResult(){
@@ -1629,10 +1629,10 @@ function renderQuizResult(){
   const pct = total ? correct / total : 0;
   const R = 62, C = 2 * Math.PI * R;
   const dash = (C * pct).toFixed(1);
-  let msg = "조금만 더 힘내요!", sub = "틀린 문제는 복습함에서 다시 풀 수 있어요.";
+  let msg = "조금만 더 힘내요!", sub = "틀린 문제는 복습노트에서 다시 풀 수 있어요.";
   if(pct === 1){ msg = "만점이에요!"; sub = "10문제 모두 맞혔어요. 정말 대단해요!"; }
   else if(pct >= 0.8){ msg = "참 잘했어요!"; sub = "거의 다 맞혔어요. 틀린 문제만 다시 보면 완벽해요."; }
-  else if(pct >= 0.5){ msg = "좋아요, 절반 넘게 맞혔어요!"; sub = "틀린 문제는 복습함에서 다시 풀 수 있어요."; }
+  else if(pct >= 0.5){ msg = "좋아요, 절반 넘게 맞혔어요!"; sub = "틀린 문제는 복습노트에서 다시 풀 수 있어요."; }
   const isReview = quiz.mode === "review";
   $("#view").innerHTML = '' +
   '<div class="stack">' +
@@ -1653,7 +1653,7 @@ function renderQuizResult(){
   '</div>';
 }
 
-/* ── 복습함 ───────────────────────────────────────────── */
+/* ── 복습노트 ───────────────────────────────────────────── */
 function renderReview(){
   const s = snapshot();
   const wrong = getWrong();
@@ -1695,7 +1695,7 @@ function renderReview(){
 
   $("#view").innerHTML = '' +
   '<div class="stack">' +
-    '<div><h2 class="page-title">나의 복습함</h2><p class="page-sub">틀렸던 문제를 다시 풀고, 배운 한자를 확인해요.</p></div>' +
+    '<div><h2 class="page-title">나의 복습노트</h2><p class="page-sub">틀렸던 문제를 다시 풀고, 배운 한자를 확인해요.</p></div>' +
     '<div class="stats">' +
       '<div class="stat"><b>'+s.learned+' <small>/ '+TOTAL_H+'</small></b><span>배운 글자</span></div>' +
       '<div class="stat"><b>'+wrong.length+'</b><span>다시 풀 문제</span></div>' +
