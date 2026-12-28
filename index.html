@@ -106,7 +106,14 @@ svg{display:block}
 .hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(circle,#fffaf0b0, rgba(255,250,240,0) 70%)}
 .hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:40px;bottom:-130px;background:radial-gradient(circle,#e6d4b8aa, rgba(230,212,184,0) 70%)}
 .hero-inner{position:relative;z-index:1;max-width:560px}
-.pill-label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#6b5340;background:#fdf9f0b5;border:1px solid #e6d8c2;border-radius:999px;padding:6px 12px;letter-spacing:.01em}
+.pill-label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#6b5340;background:linear-gradient(180deg,rgba(234,218,190,.72),rgba(224,205,172,.72));border:1px solid rgba(190,165,128,.38);border-radius:4px;padding:6px 13px;letter-spacing:.03em;transform:rotate(-1.4deg);box-shadow:0 1px 2px rgba(84,62,39,.10)}
+/* ── 포스트잇 메모 · 마스킹 테이프 ── */
+.memo-note{position:relative;align-self:flex-start;width:auto;max-width:calc(100% - 18px);margin:4px 10px 0 4px;padding:17px 16px 13px;background:linear-gradient(165deg,#fdf6de 0%,#faf0d2 100%);border:1px solid #eadfc0;border-radius:5px 12px 7px 5px;box-shadow:0 7px 15px rgba(84,62,39,.11),0 1px 2px rgba(84,62,39,.07);transform:rotate(-1.1deg);transition:transform .2s ease,box-shadow .2s ease;min-width:0}
+.memo-note:hover,.memo-note:focus-within,.memo-note:active{transform:rotate(0deg);box-shadow:0 9px 18px rgba(84,62,39,.13),0 1px 2px rgba(84,62,39,.07)}
+.memo-note:before{content:"";position:absolute;top:-10px;left:22px;width:76px;height:20px;background:repeating-linear-gradient(100deg,rgba(206,186,150,.58) 0 7px,rgba(224,208,177,.58) 7px 14px);border-left:1px dashed rgba(150,126,92,.20);border-right:1px dashed rgba(150,126,92,.20);border-radius:2px;box-shadow:0 1px 2px rgba(84,62,39,.10);transform:rotate(-2.6deg);pointer-events:none}
+.memo-label{display:block;font-size:11px;font-weight:800;color:#8a6a45;letter-spacing:.05em}
+.memo-text{margin:5px 0 0;font-family:var(--serif);font-size:13.5px;font-weight:700;color:#51412e;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+@media(max-width:359px){ .memo-note{margin-left:2px;margin-right:8px;max-width:calc(100% - 12px);padding:15px 13px 12px} }
 .hero h2{font-family:var(--serif);font-weight:800;margin:14px 0 0;font-size:clamp(27px,5.6vw,40px);line-height:1.3;letter-spacing:-.015em;color:#33281e}
 .hero h2 .hl{background:linear-gradient(transparent 64%, #e8d6b6 64%);padding-bottom:2px}
 .hero p{margin:12px 0 0;font-size:15px;color:#5a4b3c;line-height:1.68;max-width:470px}
@@ -934,7 +941,6 @@ function goalCardHTML(compact){
 function renderHome(){
   const today = new Date(), dstr = fmt(today);
   const lm = getLearned(), mode = getMode();
-  const name = ls.get(K.name) || "";
   const s = snapshot();
   const tiles = todayTiles(mode);
   const totalQ = num(K.total), correctQ = num(K.correct);
@@ -959,20 +965,15 @@ function renderHome(){
       '</div>' +
       '<div class="hero-deco" aria-hidden="true"><span>東</span><span>六</span><span>三</span><span>生</span></div>' +
     '</section>' +
+    '<aside class="memo-note" aria-label="오늘의 노트 메모">' +
+      '<span class="memo-label">오늘의 노트 메모</span>' +
+      '<p class="memo-text">오늘 본 한자는 교과서나 책 속에서 꼭 한 번 찾아보세요.</p>' +
+    '</aside>' +
     '<div class="home-grid">' +
       '<div class="hcol">' +
         '<div class="ord-goal">' + goalCardHTML(false) + '</div>' +
-        '<section class="card name-card ord-name" aria-label="이름 저장">' +
-          '<div class="goal-title">이름 또는 별명</div>' +
-          '<div class="name-row">' +
-            '<input class="input" id="nameInput" type="text" maxlength="14" placeholder="예: 홍길동" value="'+esc(name)+'" aria-label="이름 또는 별명">' +
-            '<button class="btn btn-ghost" data-act="saveName" style="flex:0 0 auto;min-width:76px">저장</button>' +
-          '</div>' +
-          (name ? '<div class="greet">'+esc(name)+'님의 한자 노트가 준비됐어요.</div>' : '') +
-          '<p class="hint">선택 사항 · 이 브라우저에만 저장돼요.</p>' +
-        '</section>' +
         '<div class="stats ord-stats">' +
-          '<div class="stat"><b>'+s.learned+' <small>/ '+TOTAL_H+'</small></b><span>배운 글자</span></div>' +
+          '<div class="stat"><b>'+s.learned+' <small>/ '+TOTAL_H+'</small></b><span>공부한 한자</span></div>' +
           '<div class="stat"><b>'+s.wrongCount+'</b><span>다시 풀 문제</span></div>' +
           '<div class="stat"><b>'+rate+'</b><span>퀴즈 정답률</span></div>' +
         '</div>' +
@@ -1085,7 +1086,7 @@ function renderHanjaFull(){
   const subjHTML = ['전체'].concat(SUBJ).map(s =>
     '<button class="chip subj'+(state.subj===s?" on":"")+'" data-act="setSubj" data-v="'+esc(s)+'">'+(s==="전체"?"교과 전체":esc(s)+' <small>'+(subjCount[s]||0)+'</small>')+'</button>'
   ).join("");
-  const learnHTML = [["all","전체"],["todo","안 배움"],["done","배움"]].map(x =>
+  const learnHTML = [["all","전체"],["todo","공부 전"],["done","공부 완료"]].map(x =>
     '<button class="'+(state.learnF===x[0]?"on":"")+'" data-act="setLearnF" data-v="'+x[0]+'">'+x[1]+'</button>'
   ).join("");
   const list = filteredHanja();
@@ -1098,7 +1099,7 @@ function renderHanjaFull(){
         '<div class="chips" role="group" aria-label="급수 필터">'+lvHTML+'</div>' +
         '<div class="chips" role="group" aria-label="교과 필터">'+subjHTML+'</div>' +
         '<div class="searchbox">'+IC.search+'<input class="input" id="hanjaSearch" type="search" placeholder="한자, 훈·음, 어휘 검색" value="'+esc(state.hq)+'" aria-label="한자 검색"></div>' +
-        '<div class="mini-seg" role="group" aria-label="배움 필터">'+learnHTML+'</div>' +
+        '<div class="mini-seg" role="group" aria-label="공부 필터">'+learnHTML+'</div>' +
       '</div>' +
     '</section>' +
     '<div class="count-line" id="hanjaCount">'+hanjaCountText(list, exList.length)+'</div>' +
@@ -1184,13 +1185,13 @@ function renderSheet(){
     '<div class="word-list">'+wordHTML+'</div>' +
     '<h4>'+IC.words+'직접 말해 보기</h4>' +
     '<p class="practice-p">위 단어 중 하나를 골라 오늘 있었던 일을 한 문장으로 설명해 보세요.</p>' +
-    '<textarea class="practice-input" id="practiceBox" placeholder="예: 오늘 배운 단어를 넣어 짧게 써 보세요. (저장되지 않아요)">'+esc(typed)+'</textarea>' +
+    '<textarea class="practice-input" id="practiceBox" placeholder="예: 오늘 공부한 단어를 넣어 짧게 써 보세요. (저장되지 않아요)">'+esc(typed)+'</textarea>' +
     '<p class="hint">연습만 해요 · 저장되지 않아요.</p>' +
     '<div class="sheet-foot">' +
       (learnedDate
-        ? '<button class="btn btn-ghost btn-block" data-act="toggleLearn" data-c="'+esc(c)+'">학습 완료 취소</button>' +
-          '<div class="learned-note">'+esc(learnedDate)+'에 배운 한자로 표시했어요.</div>'
-        : '<button class="btn btn-primary btn-block" data-act="toggleLearn" data-c="'+esc(c)+'">'+IC.check+'배운 한자로 표시</button>') +
+        ? '<button class="btn btn-ghost btn-block" data-act="toggleLearn" data-c="'+esc(c)+'">공부 완료!</button>' +
+          '<div class="learned-note">'+esc(learnedDate)+'에 공부한 한자로 표시했어요.</div>'
+        : '<button class="btn btn-primary btn-block" data-act="toggleLearn" data-c="'+esc(c)+'">'+IC.check+'공부한 한자로 표시</button>') +
     '</div>';
 }
 function extraIdiomDetailHTML(x){
@@ -1619,7 +1620,7 @@ function renderQuizModes(){
         '</button>' +
       '</div>' +
     '</section>' +
-    '<p class="hint" style="padding:0 4px">문제는 10개씩 나와요. 틀린 문제는 자동으로 복습노트에 저장되고, 맞힌 단어의 한자는 배운 한자로 기록돼요.</p>' +
+    '<p class="hint" style="padding:0 4px">문제는 10개씩 나와요. 틀린 문제는 자동으로 복습노트에 저장되고, 맞힌 단어의 한자는 공부한 한자로 기록돼요.</p>' +
   '</div>';
 }
 function renderQuizResult(){
@@ -1643,7 +1644,7 @@ function renderQuizResult(){
       '</div>' +
       '<h3>'+esc(msg)+'</h3>' +
       '<p>'+esc(sub)+'</p>' +
-      (quiz.learnedNow > 0 ? '<div class="rnote">새로 배운 한자 '+quiz.learnedNow+'자 · 정답이면 바로 배움 기록에 담겨요</div>' : (isReview && quiz.reviewFixedNow ? '<div class="rnote">헷갈리던 문제를 다시 맞혔어요!</div>' : '')) +
+      (quiz.learnedNow > 0 ? '<div class="rnote">새로 공부한 한자 '+quiz.learnedNow+'자 · 정답이면 바로 공부 기록에 담겨요</div>' : (isReview && quiz.reviewFixedNow ? '<div class="rnote">헷갈리던 문제를 다시 맞혔어요!</div>' : '')) +
       '<div class="racts">' +
         '<button class="btn btn-primary" data-act="quizRetry">같은 방법으로 다시 풀기</button>' +
         (getWrong().length && !isReview ? '<button class="btn btn-ghost" data-act="startQuiz" data-mode="review">틀린 문제 풀기 ('+getWrong().length+')</button>' : '') +
@@ -1671,7 +1672,7 @@ function renderReview(){
   const learnedKeys = Object.keys(lm).filter(c => HBY[c]);
   const learnedHTML = learnedKeys.length ? '<div class="learned-list">' + learnedKeys.map(c =>
     '<button class="lchip" data-act="openHanja" data-c="'+esc(c)+'"><span class="rc">'+esc(c)+'</span>'+esc(HBY[c].h+" "+HBY[c].u)+'</button>'
-  ).join("") + '</div>' : '<div class="empty">한자를 익히고 나면 <b>배운 한자로 표시</b>해 보세요.<br>배운 한자는 여기에 차곡차곡 모여요.</div>';
+  ).join("") + '</div>' : '<div class="empty">한자를 익히고 나면 <b>공부한 한자로 표시</b>해 보세요.<br>공부한 한자는 여기에 차곡차곡 모여요.</div>';
 
   // 학습 기록
   const dates = {};
@@ -1688,16 +1689,16 @@ function renderReview(){
     const o = dates[d];
     const parts = [];
     if(o.q > 0) parts.push("퀴즈 "+o.q+"문제 · "+o.c+"개 정답");
-    if(o.learned > 0) parts.push("한자 "+o.learned+"자 배움");
+    if(o.learned > 0) parts.push("한자 "+o.learned+"자 공부");
     return '<div class="log-row"><span class="dt">'+dShort(d)+' ('+WD[dt.getDay()]+')</span><span class="ac">'+esc(parts.join(" · "))+'</span>' +
       (o.q > 0 ? '<span class="sc">'+Math.round(o.c/o.q*100)+'%</span>' : '<span class="sc">+'+o.learned+'</span>') + '</div>';
   }).join("") + '</div>' : '<div class="empty">아직 학습 기록이 없어요.<br>오늘의 한자부터 시작해 보세요.</div>';
 
   $("#view").innerHTML = '' +
   '<div class="stack">' +
-    '<div><h2 class="page-title">나의 복습노트</h2><p class="page-sub">틀렸던 문제를 다시 풀고, 배운 한자를 확인해요.</p></div>' +
+    '<div><h2 class="page-title">나의 복습노트</h2><p class="page-sub">틀렸던 문제를 다시 풀고, 공부한 한자를 확인해요.</p></div>' +
     '<div class="stats">' +
-      '<div class="stat"><b>'+s.learned+' <small>/ '+TOTAL_H+'</small></b><span>배운 글자</span></div>' +
+      '<div class="stat"><b>'+s.learned+' <small>/ '+TOTAL_H+'</small></b><span>공부한 한자</span></div>' +
       '<div class="stat"><b>'+wrong.length+'</b><span>다시 풀 문제</span></div>' +
       '<div class="stat"><b>'+total+'</b><span>도전한 문제 누적</span></div>' +
     '</div>' +
@@ -1708,11 +1709,11 @@ function renderReview(){
         : '<div style="margin-top:2px">'+wrongHTML+'</div><div class="card-actions"><button class="btn btn-ghost" data-act="tab" data-tab="quiz">퀴즈 풀러 가기</button></div>') +
     '</section>' +
     '<section class="card">' +
-      '<div class="sec-head"><div><h3>배운 한자</h3><p>학습 화면에서 직접 표시하거나 한자별 퀴즈 통과</p></div></div>' +
+      '<div class="sec-head"><div><h3>공부한 한자</h3><p>학습 화면에서 직접 표시하거나 한자별 퀴즈 통과</p></div></div>' +
       learnedHTML +
     '</section>' +
     '<section class="card">' +
-      '<div class="sec-head"><div><h3>학습 기록</h3><p>날짜별로 배운 한자와 퀴즈 결과를 모아 봐요</p></div></div>' +
+      '<div class="sec-head"><div><h3>학습 기록</h3><p>날짜별로 공부한 한자와 퀴즈 결과를 모아 봐요</p></div></div>' +
       logHTML +
     '</section>' +
   '</div>';
@@ -1841,7 +1842,7 @@ function showBackupConfirm(data, exportedAt){
     '<p>백업 파일에 든 학습 기록을 이 기기에 되돌려요.</p>' +
     '<div class="backup-summary">' +
       '<div><span>이름</span><b>' + (sum.name ? esc(sum.name) : "비어 있음") + '</b></div>' +
-      '<div><span>배운 한자</span><b>' + sum.learned + '자</b></div>' +
+      '<div><span>공부한 한자</span><b>' + sum.learned + '자</b></div>' +
       '<div><span>모은 스티커</span><b>' + sum.stickers + '개</b></div>' +
       '<div><span>붙인 도장</span><b>' + sum.stamps + '장</b></div>' +
       (when ? '<div><span>백업한 때</span><b>' + esc(when) + '</b></div>' : '') +
@@ -1955,7 +1956,7 @@ function renderStickers(){
         '<button class="btn btn-primary" type="button" data-act="backupSave">'+IC.save+'기록 백업 저장</button>' +
         '<button class="btn btn-ghost" type="button" data-act="backupPick">'+IC.open+'기록 불러오기</button>' +
       '</div>' +
-      '<p class="backup-now">지금 기록 · 배운 한자 <b>'+s.learned+'자</b> · 모은 스티커 <b>'+stickerCount()+'개</b> · 도장 <b>'+s.stampTotal+'장</b></p>' +
+      '<p class="backup-now">지금 기록 · 공부한 한자 <b>'+s.learned+'자</b> · 모은 스티커 <b>'+stickerCount()+'개</b> · 도장 <b>'+s.stampTotal+'장</b></p>' +
     '</section>' +
   '</div>';
 }
@@ -1997,14 +1998,6 @@ function handleAct(act, el){
         if(g.newly > 0) queueStampCele(g.newly, g.earn);
         if(fresh.length && !g.newly) flushCelebrate();
       }
-      break;
-    }
-    case "saveName": {
-      const inp = $("#nameInput");
-      const v = inp ? inp.value.trim().slice(0,14) : "";
-      ls.set(K.name, v);
-      render();
-      toast(v ? v+"님, 반가워요! 이름을 저장했어요." : "이름을 비웠어요.");
       break;
     }
     case "startToday": {
@@ -2050,11 +2043,6 @@ document.addEventListener("input", function(e){
   else if(t.id === "saySearch"){ state.iq = t.value; renderSayings(); const inp = $("#saySearch"); if(inp){ const v = state.iq; inp.focus(); inp.value = v; } }
 });
 document.addEventListener("keydown", function(e){
-  if(e.key === "Enter" && e.target && e.target.id === "nameInput"){
-    e.preventDefault();
-    const b = document.querySelector('[data-act="saveName"]');
-    if(b) b.click();
-  }
   if(e.key === "Escape"){
     if(!$("#backupLayer").hidden) closeBackupModal();
     else if(!$("#celeLayer").hidden) closeCelebrate();
