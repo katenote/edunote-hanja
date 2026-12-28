@@ -1,0 +1,28 @@
+{
+  "name": "edunote 초등 한자",
+  "short_name": "edunote 한자",
+  "description": "초등 1~6학년을 위한 한지 감성 한자 학습 노트 · 8·7·6·5급 500자, 교과서 한자어, 사자성어 127개, 스티커 북",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2e9d8",
+  "theme_color": "#6e533c",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
