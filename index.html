@@ -17,6 +17,9 @@
 <meta property="og:title" content="edunote · 초등 한자">
 <meta property="og:description" content="초등 한자 노트 · 교과서 한자어부터 사자성어·속담까지, 문해력과 배경지식을 쑥쑥 키우는 한지 감성 학습 노트">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%236e533c%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2734%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27central%27%20font-family%3D%27Noto%20Serif%20CJK%20KR%2C%20Malgun%20Gothic%2C%20serif%27%20font-size%3D%2740%27%20font-weight%3D%27700%27%20fill%3D%27%23fdf8ee%27%3E%E5%AD%97%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -30,7 +33,11 @@
   --shadow:0 10px 28px rgba(84,62,39,.08), 0 1px 2px rgba(84,62,39,.05);
   --shadow-sm:0 3px 10px rgba(84,62,39,.06);
   --r:24px; --r-sm:16px;
-  --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  /* 본문: 웹 배포본은 Gowun Dodum(Google Fonts), 미니앱은 앱 내장 Pretendard로 자연 폴백 */
+  --font:'Gowun Dodum',Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  /* 제목·헤더·버튼: Jua(둥근 귀여운 고딕) — 웹은 Google Fonts, 미니앱은 앱 내장 Jua */
+  --cute:'Jua','Gowun Dodum',Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  /* 한자(漢字) 글리프 전용: 한자 서체 폴백 유지 */
   --serif:Hahmlet,"Nanum Myeongjo",Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -65,8 +72,8 @@ svg{display:block}
 .topbar-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:11px 16px 9px}
 .logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#7a5c41,#5c4632);color:#fdf8ee;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:22px;box-shadow:0 5px 14px rgba(78,55,32,.25);flex:0 0 auto}
 .brand{display:flex;flex-direction:column;line-height:1.12;min-width:0}
-.brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#2f261e}
-.brand span{font-size:11.5px;color:var(--ink3);letter-spacing:.01em;margin-top:2px}
+.brand h1{margin:0;font-family:var(--cute);font-size:21px;font-weight:400;letter-spacing:-.01em;color:#2f261e}
+.brand span{font-family:var(--cute);font-size:11.5px;color:var(--ink3);letter-spacing:.01em;margin-top:2px}
 .top-chip{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#fdfaf4;border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 10px;font-size:12.5px;font-weight:700;color:var(--sage-d);white-space:nowrap;box-shadow:var(--shadow-sm)}
 .top-chip svg{width:15px;height:15px;flex:0 0 auto}
 
@@ -74,7 +81,7 @@ svg{display:block}
 .tabs-wrap{position:sticky;top:61px;z-index:35;background:linear-gradient(rgba(246,239,226,.94) 72%, rgba(246,239,226,0));padding:8px 0 6px}
 .tabs{max-width:1060px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 14px 4px;scrollbar-width:none;min-width:0}
 .tabs::-webkit-scrollbar{display:none}
-.tab{white-space:nowrap;min-height:44px;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:700;color:#5f5040;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;transition:background .15s,color .15s,box-shadow .15s}
+.tab{white-space:nowrap;min-height:44px;padding:9px 15px;border-radius:999px;font-family:var(--cute);font-size:14px;font-weight:400;color:#5f5040;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;transition:background .15s,color .15s,box-shadow .15s}
 .tab:hover{background:#fdfaf4aa}
 .tab.on{background:linear-gradient(140deg,#75593f,#59432f);color:#fdf9f0;box-shadow:0 6px 16px rgba(78,55,32,.22)}
 .tab:active{transform:scale(.97)}
@@ -90,7 +97,7 @@ svg{display:block}
 .card-soft{background:linear-gradient(180deg,#fdfaf4, #fdf8ee);}
 
 /* ── buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;border-radius:16px;font-size:15px;font-weight:800;letter-spacing:-.01em;transition:transform .08s, box-shadow .15s, background .15s;border:1.5px solid transparent;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;border-radius:16px;font-family:var(--cute);font-size:15px;font-weight:400;letter-spacing:0;transition:transform .08s, box-shadow .15s, background .15s;border:1.5px solid transparent;text-align:center}
 .btn:active{transform:scale(.975)}
 .btn-primary{background:linear-gradient(150deg,#6e533c,#59422e);color:#fdf9f0;box-shadow:0 7px 18px rgba(78,55,32,.24)}
 .btn-primary:hover{background:linear-gradient(150deg,#62492f,#4b3828)}
@@ -106,16 +113,16 @@ svg{display:block}
 .hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(circle,#fffaf0b0, rgba(255,250,240,0) 70%)}
 .hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:40px;bottom:-130px;background:radial-gradient(circle,#e6d4b8aa, rgba(230,212,184,0) 70%)}
 .hero-inner{position:relative;z-index:1;max-width:560px}
-.pill-label{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#6b5340;background:linear-gradient(180deg,#f8f0de,#f0e3c9);border:1px solid rgba(185,158,120,.55);border-radius:10px;padding:6px 13px;letter-spacing:.03em;transform:none;box-shadow:0 1px 2px rgba(84,62,39,.08)}
+.pill-label{display:inline-flex;align-items:center;gap:7px;font-family:var(--cute);font-size:12.5px;font-weight:400;color:#6b5340;background:linear-gradient(180deg,#f8f0de,#f0e3c9);border:1px solid rgba(185,158,120,.55);border-radius:10px;padding:6px 13px;letter-spacing:.03em;transform:none;box-shadow:0 1px 2px rgba(84,62,39,.08)}
 .pill-label:before{content:"";width:7px;height:7px;border-radius:2px;background:#a98a60;opacity:.7;flex:0 0 auto}
 /* ── 포스트잇 메모 · 마스킹 테이프 ── */
 .memo-note{position:relative;align-self:flex-start;width:auto;max-width:calc(100% - 18px);margin:8px 10px 0 4px;padding:18px 16px 14px;background:linear-gradient(165deg,#fdf6de 0%,#faf0d2 100%);border:1px solid #eadfc0;border-radius:10px;box-shadow:0 7px 15px rgba(84,62,39,.11),0 1px 2px rgba(84,62,39,.07);transform:none;transition:box-shadow .2s ease;min-width:0}
 .memo-note:hover,.memo-note:focus-within,.memo-note:active{transform:none;box-shadow:0 9px 18px rgba(84,62,39,.13),0 1px 2px rgba(84,62,39,.07)}
 .memo-note:before{content:"";position:absolute;top:-9px;left:50%;width:88px;height:18px;background:linear-gradient(180deg,rgba(228,213,184,.78),rgba(209,190,157,.68));border-left:1px dashed rgba(150,126,92,.25);border-right:1px dashed rgba(150,126,92,.25);border-radius:2px;box-shadow:0 1px 2px rgba(84,62,39,.08);transform:translateX(-50%);pointer-events:none}
 .memo-label{display:block;font-size:11px;font-weight:800;color:#8a6a45;letter-spacing:.05em}
-.memo-text{margin:5px 0 0;font-family:var(--serif);font-size:13.5px;font-weight:700;color:#51412e;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.memo-text{margin:5px 0 0;font-family:var(--cute);font-size:13.5px;font-weight:400;color:#51412e;line-height:1.55;letter-spacing:0;word-break:keep-all}
 @media(max-width:359px){ .memo-note{margin-left:2px;margin-right:8px;max-width:calc(100% - 12px);padding:15px 13px 12px} }
-.hero h2{font-family:var(--serif);font-weight:800;margin:14px 0 0;font-size:clamp(21px,6.8vw,40px);line-height:1.3;letter-spacing:-.015em;color:#33281e;word-break:keep-all}
+.hero h2{font-family:var(--cute);font-weight:400;margin:14px 0 0;font-size:clamp(20px,6.2vw,38px);line-height:1.32;letter-spacing:-.01em;color:#33281e;word-break:keep-all}
 .hero h2 .hl{background:linear-gradient(transparent 64%, #e8d6b6 64%);padding-bottom:2px}
 .hero p{margin:12px 0 0;font-size:15px;color:#5a4b3c;line-height:1.68;max-width:470px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -130,17 +137,17 @@ svg{display:block}
 
 /* ── section heads ── */
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 0}
-.sec-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sec-head h3{margin:0;font-family:var(--cute);font-size:19px;font-weight:400;letter-spacing:-.01em}
 .sec-head p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
-.page-title{font-family:var(--serif);font-size:clamp(25px,4.6vw,32px);margin:4px 0 0;letter-spacing:-.015em;font-weight:800;color:#33281e}
+.page-title{font-family:var(--cute);font-size:clamp(24px,4.6vw,31px);margin:4px 0 0;letter-spacing:-.01em;font-weight:400;color:#33281e}
 .page-sub{margin:8px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6}
 
 /* ── goal card ── */
 .goal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.goal-title{font-size:15px;font-weight:800;color:#4a3b2d;letter-spacing:-.01em}
+.goal-title{font-family:var(--cute);font-size:15px;font-weight:400;color:#4a3b2d;letter-spacing:0}
 .date-chip{font-size:12px;font-weight:700;color:#6b5b48;background:#f3eadb;border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .goal-main{display:flex;align-items:baseline;gap:9px;margin-top:10px;flex-wrap:wrap}
-.goal-count{font-family:var(--serif);font-size:32px;font-weight:800;color:#3a2c20;line-height:1.1}
+.goal-count{font-family:var(--cute);font-size:32px;font-weight:400;color:#3a2c20;line-height:1.1}
 .goal-count b{color:var(--sage);font-weight:800}
 .goal-count small{font-size:16px;font-weight:700;color:#5b4b3b;font-family:var(--font);margin-left:6px}
 .goal-msg{font-size:12.5px;color:var(--ink2);margin-left:auto}
@@ -152,7 +159,7 @@ svg{display:block}
 .sum-soft.butter{background:linear-gradient(160deg,#f7ecd3,#f2e3c3)}
 .sum-soft.mint{background:linear-gradient(160deg,#efead8,#e8e2cc)}
 .sum-soft span{display:flex;align-items:flex-end;min-height:27px;font-size:10.9px;font-weight:700;color:#675747;letter-spacing:-.035em;line-height:1.25}
-.sum-soft b{display:block;font-size:19px;font-weight:800;color:#3a2d21;margin-top:3px;letter-spacing:-.01em;white-space:nowrap}
+.sum-soft b{display:block;font-family:var(--cute);font-size:19px;font-weight:400;color:#3a2d21;margin-top:3px;letter-spacing:0;white-space:nowrap}
 .sum-soft b small{font-size:12px;font-weight:700;color:#6b5b4a;margin-left:1px}
 .goal-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .goal-row .lbl{font-size:13px;font-weight:800;color:#5c4c3c}
@@ -192,7 +199,7 @@ svg{display:block}
 /* ── stat row ── */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 14px;box-shadow:var(--shadow-sm);min-width:0}
-.stat b{display:block;font-size:22px;font-weight:800;color:#3a2d21;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font-family:var(--cute);font-size:22px;font-weight:400;color:#3a2d21;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat b small{font-size:13px;color:#6f5f4e;font-weight:700}
 .stat span{display:block;font-size:12px;color:var(--ink2);font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -238,7 +245,7 @@ svg{display:block}
 .hcard.extra .ch{color:#3b2d20}
 .extra-sec{margin-top:20px;padding-top:16px;border-top:1.5px dashed #dccfba}
 .extra-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px}
-.extra-sec-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#3b2e22}
+.extra-sec-head h3{margin:0;font-family:var(--cute);font-size:17px;font-weight:400;letter-spacing:0;color:#3b2e22}
 .extra-sec-head h3 span{font-size:12.5px;font-weight:800;color:#6b5340;background:#f3ead9;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px;vertical-align:1px}
 .extra-sec-head p{margin:4px 0 0;font-size:12.5px;color:var(--ink2)}
 .hcard .mk{position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:var(--sage);color:#fdfaf4;display:flex;align-items:center;justify-content:center}
@@ -254,8 +261,8 @@ svg{display:block}
 .idiom-card .ih-c{font-family:var(--serif);font-size:29px;font-weight:800;letter-spacing:.02em;color:#35291e;line-height:1.2;min-height:44px;display:inline-block;vertical-align:middle;padding:0 1px;border-radius:8px;transition:background .12s,transform .08s}
 .idiom-card .ih-c:hover{background:#f3ead9}
 .idiom-card .ih-c:active{transform:scale(.94);background:#efe2cc}
-.idiom-card .ir{font-size:18px;font-weight:800;color:#6b4f39;margin-top:6px;letter-spacing:-.01em}
-.idiom-card .pm{font-size:19px;font-weight:800;color:#3a2d21;letter-spacing:-.02em;line-height:1.4}
+.idiom-card .ir{font-family:var(--cute);font-size:18px;font-weight:400;color:#6b4f39;margin-top:6px;letter-spacing:0}
+.idiom-card .pm{font-family:var(--cute);font-size:19px;font-weight:400;color:#3a2d21;letter-spacing:0;line-height:1.4}
 .idiom-card .im{font-size:14px;color:#5a4b3c;margin-top:7px;line-height:1.6}
 .idiom-card .imeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .itag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#6b5340;background:#f3ead9;border:1px solid var(--line);border-radius:999px;padding:2px 9px;line-height:1.5}
@@ -291,7 +298,7 @@ svg{display:block}
 .mode:active{transform:scale(.97)}
 .mode .mi{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:17px;color:#6e533c}
 .mode .mi svg{width:19px;height:19px}
-.mode h4{margin:2px 0 0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.mode h4{margin:2px 0 0;font-family:var(--cute);font-size:16px;font-weight:400;letter-spacing:0}
 .mode p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.45}
 .mode.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:80px;gap:12px}
 .mode.wide .mtxt{min-width:0}
@@ -337,9 +344,9 @@ svg{display:block}
 .ring{position:relative;width:148px;height:148px;margin:4px auto 0}
 .ring svg{width:148px;height:148px;transform:rotate(-90deg)}
 .ring .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .rv b{font-family:var(--serif);font-size:36px;font-weight:800;color:#3a2d21;line-height:1}
+.ring .rv b{font-family:var(--cute);font-size:36px;font-weight:400;color:#3a2d21;line-height:1}
 .ring .rv span{font-size:12px;font-weight:700;color:#6f5f4e;margin-top:3px}
-.result h3{font-family:var(--serif);font-size:24px;margin:14px 0 4px;font-weight:800;color:#3a2d21}
+.result h3{font-family:var(--cute);font-size:24px;margin:14px 0 4px;font-weight:400;color:#3a2d21}
 .result p{margin:0;font-size:14px;color:var(--ink2);line-height:1.6}
 .result .rnote{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#6e533c;background:var(--sage-xl);border:1px solid #e0cfb6;border-radius:12px;padding:8px 12px}
 .result .racts{display:flex;flex-direction:column;gap:9px;margin-top:17px}
@@ -413,7 +420,7 @@ svg{display:block}
 .hanja-big.c2{background:linear-gradient(160deg,#f7ead0,#f2e0bd)} .hanja-big.c3{background:linear-gradient(160deg,#ece5e3,#e2d7d5)}
 .hanja-big.c4{background:linear-gradient(160deg,#f6e4d2,#efd4bd)}
 .hanja-info{min-width:0}
-.hanja-info .hu{font-family:var(--serif);font-size:24px;font-weight:800;color:#3a2d21;letter-spacing:-.01em}
+.hanja-info .hu{font-family:var(--cute);font-size:24px;font-weight:400;color:#3a2d21;letter-spacing:0}
 .hanja-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:8px;background:#f0e7d7;color:#6b5b48}
 .tag.l8{background:#e8e4d0;color:#5a6038} .tag.l7{background:#e3e9e8;color:#465a6a}
@@ -431,7 +438,7 @@ svg{display:block}
 .tag.subj-국어{background:#eee4e6;color:#634455} .tag.subj-사회{background:#e3e9ea;color:#445a6c}
 .tag.subj-과학{background:#e9e7d6;color:#4e5a35} .tag.subj-수학{background:#f5e7c8;color:#75581f}
 .tag.subj-생활{background:#f6e4d6;color:#7e482b}
-.sheet h4{font-size:14.5px;font-weight:800;margin:20px 0 9px;letter-spacing:-.01em;color:#3b2e22;display:flex;align-items:center;gap:7px}
+.sheet h4{font-family:var(--cute);font-size:14.5px;font-weight:400;margin:20px 0 9px;letter-spacing:0;color:#3b2e22;display:flex;align-items:center;gap:7px}
 .sheet h4 svg{width:16px;height:16px;color:#8a6a48}
 .word-list{display:flex;flex-direction:column;gap:8px}
 .wcard{background:linear-gradient(160deg,#f5eee1,#ece4d2);border:1px solid #e0d0b6;border-radius:16px;padding:11px 13px}
@@ -451,7 +458,7 @@ svg{display:block}
 .cele .cico{width:120px;height:120px;margin:0 auto;animation:bounce 1.2s ease-in-out infinite}
 .cele .cico svg{width:120px;height:120px;filter:drop-shadow(0 10px 14px rgba(90,70,45,.2))}
 .cele .ctag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;color:#6e533c;background:var(--sage-xl);border:1px solid #e0cfb6;border-radius:999px;padding:4px 11px}
-.cele h3{font-family:var(--serif);font-size:25px;margin:10px 0 4px;font-weight:800;color:#35291e}
+.cele h3{font-family:var(--cute);font-size:25px;margin:10px 0 4px;font-weight:400;color:#35291e}
 .cele p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.55}
 .cele .btn{margin-top:18px;width:100%}
 
@@ -465,7 +472,7 @@ svg{display:block}
 .backup-now b{color:var(--sage-d);font-weight:800}
 .backup-layer{position:fixed;inset:0;z-index:96;background:rgba(40,30,20,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadein .18s}
 .backup-modal{width:min(380px,100%);max-height:86vh;overflow-y:auto;background:linear-gradient(170deg,#fdfaf4,#f5ecdc);border:1px solid var(--line);border-radius:26px;padding:24px 20px 20px;box-shadow:0 24px 60px rgba(30,22,14,.3);animation:celepop .3s cubic-bezier(.2,1.2,.4,1)}
-.backup-modal h3{font-family:var(--serif);font-size:21px;margin:0 0 6px;font-weight:800;color:#35291e;letter-spacing:-.01em;line-height:1.35}
+.backup-modal h3{font-family:var(--cute);font-size:21px;margin:0 0 6px;font-weight:400;color:#35291e;letter-spacing:0;line-height:1.35}
 .backup-modal p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
 .backup-summary{margin-top:14px;display:flex;flex-direction:column;gap:7px;background:#f8f1e4;border:1px solid var(--line2);border-radius:15px;padding:12px 13px}
 .backup-summary div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:var(--ink2);min-width:0}
@@ -553,6 +560,9 @@ const DATA = {"subjects":["국어","수학","사회(역사)","과학","예술","
 "use strict";
 
 const SUBJ = DATA.subjects || ["국어","수학","사회(역사)","과학","예술","생활"];
+/* 화면에 보여 줄 교과 이름 — 데이터·필터 키("사회(역사)")는 그대로 두고 표시만 "사회·역사"로 */
+const SUBJ_LABEL = {"사회(역사)":"사회·역사"};
+function subjLabel(s){ return SUBJ_LABEL[s] || s; }
 const WBASE = DATA.words || [];
 const W = WBASE.map(x => { const a = String(x).split("|"); return [a[0], a[1], a[2], SUBJ[Number(a[3])] || "생활"]; });
 const H = (DATA.hanja || []).map(rec => {
@@ -698,7 +708,7 @@ const STICKERS = [
   {id:"flame",   name:"불꽃",   cond:"7일 연속 학습",              short:"7일 연속", test:s => s.streak >= 7},
   {id:"trophy",  name:"트로피", cond:"한자 100자 배우기",          short:"100자 돌파", test:s => s.learned >= 100},
   {id:"clover",  name:"클로버", cond:"헷갈리는 문제 다시 맞히기",  short:"오답 극복", test:s => s.reviewFixed},
-  {id:"globe",   name:"지구본", cond:"국어·수학·사회(역사)·과학·예술·생활 6교과 어휘 모두 익히기", short:"교과 탐험", test:s => s.subjects.size >= SUBJ.length}
+  {id:"globe",   name:"지구본", cond:"국어·수학·사회·역사·과학·예술·생활 6교과 어휘 모두 익히기", short:"교과 탐험", test:s => s.subjects.size >= SUBJ.length}
 ];
 const BADGES = [
   {id:"b_first", name:"첫 한자",     cond:"첫 한자 배우기 (1자)",   text:"1",   c:0, test:s => s.learned >= 1},
@@ -719,7 +729,7 @@ const BADGES = [
   {id:"b_review",name:"오답 극복",   cond:"헷갈리는 문제 다시 맞히기",text:"↺", c:0, test:s => s.reviewFixed},
   {id:"b_st3",   name:"연속 3일",    cond:"3일 연속 학습",          text:"3일", c:1, test:s => s.streak >= 3},
   {id:"b_st7",   name:"연속 7일",    cond:"7일 연속 학습",          text:"7일", c:2, test:s => s.streak >= 7},
-  {id:"b_subj",  name:"교과 탐험",   cond:"국어·수학·사회(역사)·과학·예술·생활 6교과 어휘 모두 익히기", text:"6과", c:3, test:s => s.subjects.size >= SUBJ.length},
+  {id:"b_subj",  name:"교과 탐험",   cond:"국어·수학·사회·역사·과학·예술·생활 6교과 어휘 모두 익히기", text:"6과", c:3, test:s => s.subjects.size >= SUBJ.length},
   {id:"b_all",   name:"500자 완주",  cond:"한자 500자 모두 배우기", text:"500", c:4, test:s => s.learned >= 500}
 ];
 const STICKER_BY = {}; STICKERS.forEach(s => STICKER_BY[s.id]=s);
@@ -985,7 +995,7 @@ function renderHome(){
       '<div class="hero-inner">' +
         '<span class="pill-label">초등 한자 노트</span>' +
         '<h2>매일 매일 차곡 차곡<br><span class="hl">한자와 함께 문해력 기르기</span></h2>' +
-        '<p>교과서 속 핵심 어휘부터 사자성어·속담까지 자연스럽게 익혀요. 오늘 익힌 한자가 국어·사회(역사)·과학·예술을 읽는 든든한 배경지식이 돼요.</p>' +
+        '<p>교과서 속 핵심 어휘부터 사자성어·속담까지 자연스럽게 익혀요. 오늘 공부하는 한자가 <span style="white-space:nowrap">국어·수학·사회·역사·과학·예술을</span> 읽는 든든한 배경지식이 돼요.</p>' +
         '<div class="hero-cta">' +
           '<button class="btn btn-primary" data-act="startQuiz" data-mode="mixed">문해력 퀴즈 풀기</button>' +
           '<button class="btn btn-ghost" data-act="tab" data-tab="hanja">교과 한자어 보기</button>' +
@@ -1098,10 +1108,10 @@ function hanjaGridHTML(list, extraFound){
 function hanjaCountText(list, extraN){
   const shown = Math.min(list.length, state.limit);
   let sub = "";
-  if(state.subj !== "전체") sub = " · "+state.subj+" 어휘가 담긴 한자";
+  if(state.subj !== "전체") sub = " · "+subjLabel(state.subj)+" 어휘가 담긴 한자";
   const exTxt = extraN ? ' <span class="cnt-sub">· 사자성어 확장 한자 '+extraN+'자</span>' : '';
   const shownTxt = list.length ? shown : extraN;
-  return '<span>'+esc(state.subj==="전체"?"전체":state.subj)+' 한자 <b>'+list.length+'</b>자'+esc(sub)+exTxt+'</span><span>'+shownTxt+'자 표시 중</span>';
+  return '<span>'+esc(state.subj==="전체"?"전체":subjLabel(state.subj))+' 한자 <b>'+list.length+'</b>자'+esc(sub)+exTxt+'</span><span>'+shownTxt+'자 표시 중</span>';
 }
 function renderHanjaFull(){
   const lm = getLearned();
@@ -1112,7 +1122,7 @@ function renderHanjaFull(){
   const subjCount = {};
   H.forEach(h => { const set = new Set(h.w.map(w => w[3])); set.forEach(x => subjCount[x] = (subjCount[x]||0)+1); });
   const subjHTML = ['전체'].concat(SUBJ).map(s =>
-    '<button class="chip subj'+(state.subj===s?" on":"")+'" data-act="setSubj" data-v="'+esc(s)+'">'+(s==="전체"?"교과 전체":esc(s)+' <small>'+(subjCount[s]||0)+'</small>')+'</button>'
+    '<button class="chip subj'+(state.subj===s?" on":"")+'" data-act="setSubj" data-v="'+esc(s)+'">'+(s==="전체"?"교과 전체":esc(subjLabel(s))+' <small>'+(subjCount[s]||0)+'</small>')+'</button>'
   ).join("");
   const learnHTML = [["all","전체"],["todo","공부 전"],["done","공부 완료"]].map(x =>
     '<button class="'+(state.learnF===x[0]?"on":"")+'" data-act="setLearnF" data-v="'+x[0]+'">'+x[1]+'</button>'
@@ -1190,7 +1200,7 @@ function renderSheet(){
   });
   const wordHTML = words.length ? words.map(w =>
     '<div class="wcard">' +
-      '<div class="wt"><b>'+esc(w[0])+'</b><span class="wh">'+esc(w[1])+'</span><span class="'+chipClass(w[3])+'">'+esc(w[3])+'</span></div>' +
+      '<div class="wt"><b>'+esc(w[0])+'</b><span class="wh">'+esc(w[1])+'</span><span class="'+chipClass(w[3])+'">'+esc(subjLabel(w[3]))+'</span></div>' +
       '<div class="wm">'+esc(w[2])+'</div>' +
     '</div>'
   ).join("") : '<div class="empty">'+esc(NO_WORD_NOTE)+'</div>';
@@ -1630,7 +1640,7 @@ function renderQuiz(){
     '</div>' +
     '<div class="qbar"><i style="width:'+(quiz.idx/total*100)+'%"></i></div>' +
     '<section class="card qcard">' +
-      '<span class="qtype'+(q.tag?' subject':'')+'">'+(q.tag ? esc(q.tag) : esc(q.label))+'</span>' +
+      '<span class="qtype'+(q.tag?' subject':'')+'">'+(q.tag ? esc(subjLabel(q.tag)) : esc(q.label))+'</span>' +
       '<div class="qprompt">'+esc(q.q)+'</div>' +
       '<div class="qmain '+mainCls+'">'+esc(q.main)+'</div>' +
       (q.sub ? '<div class="qsub">'+esc(q.sub)+'</div>' : '') +
@@ -1646,7 +1656,7 @@ function renderQuizModes(){
   ).join("");
   const poolN = quizScopePool().length;
   const qSubjChips = ["전체"].concat(SUBJ).map(x =>
-    '<button class="chip subj'+(state.quizSubj===x?" on":"")+'" data-act="setQuizSubj" data-v="'+esc(x)+'">'+(x==="전체"?"교과 전체":esc(x))+'</button>'
+    '<button class="chip subj'+(state.quizSubj===x?" on":"")+'" data-act="setQuizSubj" data-v="'+esc(x)+'">'+(x==="전체"?"교과 전체":esc(subjLabel(x)))+'</button>'
   ).join("");
   const cards = MODE_INFO.map(m =>
     '<button class="mode" data-act="startQuiz" data-mode="'+m.mode+'">' +
